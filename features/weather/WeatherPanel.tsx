@@ -22,14 +22,24 @@ export function WeatherPanel({ journey }: WeatherPanelProps) {
     async function loadWeather() {
       setLoading(true);
       try {
+        const fallbackLat = journey.currentLocation?.lat || journey.stations[0]?.lat || 28.6139;
+        const fallbackLng = journey.currentLocation?.lng || journey.stations[0]?.lng || 77.2090;
+
         const currSt = journey.currentStation || journey.previousStation || journey.stations[0];
         const nextSt = journey.nextStation || journey.stations[journey.stations.length - 1];
         const destSt = journey.stations[journey.stations.length - 1];
 
+        const currLat = currSt?.lat || fallbackLat;
+        const currLng = currSt?.lng || fallbackLng;
+        const nextLat = nextSt?.lat || destSt?.lat || fallbackLat;
+        const nextLng = nextSt?.lng || destSt?.lng || fallbackLng;
+        const destLat = destSt?.lat || fallbackLat;
+        const destLng = destSt?.lng || fallbackLng;
+
         const [currRes, nextRes, destRes] = await Promise.all([
-          fetch(`/api/weather?lat=${currSt.lat}&lng=${currSt.lng}&name=${encodeURIComponent(currSt.name)}&code=${currSt.code}`),
-          fetch(`/api/weather?lat=${nextSt.lat}&lng=${nextSt.lng}&name=${encodeURIComponent(nextSt.name)}&code=${nextSt.code}`),
-          fetch(`/api/weather?lat=${destSt.lat}&lng=${destSt.lng}&name=${encodeURIComponent(destSt.name)}&code=${destSt.code}`),
+          fetch(`/api/weather?lat=${currLat}&lng=${currLng}&name=${encodeURIComponent(currSt?.name || 'Current')}&code=${currSt?.code || ''}`),
+          fetch(`/api/weather?lat=${nextLat}&lng=${nextLng}&name=${encodeURIComponent(nextSt?.name || 'Next')}&code=${nextSt?.code || ''}`),
+          fetch(`/api/weather?lat=${destLat}&lng=${destLng}&name=${encodeURIComponent(destSt?.name || 'Destination')}&code=${destSt?.code || ''}`),
         ]);
 
         const [currJson, nextJson, destJson] = await Promise.all([

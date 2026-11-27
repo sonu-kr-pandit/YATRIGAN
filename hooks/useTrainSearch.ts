@@ -1,29 +1,45 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { searchLocalTrains } from '@/lib/trains-db';
 import { SearchResult } from '@/types/train';
+import { ApiResponse } from '@/types/api';
 
-/**
- * Client-side only search hook using the bundled static trains database.
- * No network call — instant results, no quota consumption, no timeouts.
- */
+async function fetchTrainSearch(query: string): Promise<SearchResult[]> {
+  const res = await fetch(`/api/search?query=${encodeURIComponent(query)}`);
+  if (!res.ok) {
+    throw new Error('Failed to search trains');
+  }
+  const json: ApiResponse<SearchResult[]> = await res.json();
+  if (!json.success || !json.data) {
+    throw new Error(json.error || 'Failed to search trains');
+  }
+  return json.data;
+}
+
 export function useTrainSearch(query: string) {
-  const data = useMemo<SearchResult[]>(() => {
-    const results = searchLocalTrains(query);
-    return results.map((t) => ({
-      id: t.number,
-      number: t.number,
-      name: t.name,
-      origin: { code: t.fromCode, name: t.from },
-      destination: { code: t.toCode, name: t.to },
-    }));
-  }, [query]);
+  const cleanQuery = query.trim();
+
+  // Instant static results for instant typing feedback
+  const fallbackData = searchLocalTrains(cleanQuery).map((t) => ({
+    id: t.number,
+    number: t.number,
+    name: t.name,
+    origin: { code: t.fromCode, name: t.from },
+    destination: { code: t.toCode, name: t.to },
+  }));
+
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ['trainSearch', cleanQuery],
+    queryFn: () => fetchTrainSearch(cleanQuery),
+    staleTime: 60 * 1000,
+    placeholderData: fallbackData.length > 0 ? fallbackData : undefined,
+  });
 
   return {
-    data,
-    isLoading: false,
-    isError: false,
-    error: null,
+    data: data || fallbackData,
+    isLoading,
+    isError,
+    error,
   };
 }

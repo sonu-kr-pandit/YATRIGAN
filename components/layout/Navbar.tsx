@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Train, Search, Heart, Map } from 'lucide-react';
+import { YatriganLogo } from '@/components/ui/YatriganLogo';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/utils/cn';
 import { useFavoritesStore } from '@/store/favorites';
@@ -20,17 +21,22 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full px-4 pt-4 pb-2">
       <div className="glass-panel mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-6 py-3 shadow-glass">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rail-blue text-white shadow-glow transition-transform group-hover:scale-105">
-            <Train className="h-5 w-5" />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-sky-600 via-sky-500 to-amber-500 p-2 shadow-glow transition-transform group-hover:scale-105">
+            <YatriganLogo className="h-7 w-7 text-white" />
           </div>
           <div>
-            <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Rail<span className="text-rail-blue">Gaadi</span>
-            </span>
-            <span className="hidden sm:inline-block ml-2 rounded-full bg-rail-blue/10 px-2 py-0.5 font-mono text-[10px] font-bold text-rail-blue">
-              LIVE
-            </span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
+                यात्री<span className="text-rail-blue">गण</span>
+              </span>
+              <span className="rounded-full bg-rail-blue/10 px-2 py-0.5 font-mono text-[9px] font-bold text-rail-blue">
+                LIVE
+              </span>
+            </div>
+            <p className="text-[10px] font-semibold text-slate-400 tracking-wider uppercase -mt-0.5">
+              Yatrigan · Indian Railways
+            </p>
           </div>
         </Link>
 

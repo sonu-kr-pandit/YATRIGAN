@@ -8,22 +8,22 @@ import { BottomNav } from '@/components/layout/BottomNav';
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'RailGaadi — Live Indian Train Tracker',
+  title: 'यात्रीगण (Yatrigan) — Live Indian Train Tracker',
   description:
-    'Experience train tracking redefined. Real-time Indian Railways tracking with interactive vector maps, delay analytics, weather intelligence, and terrain insights.',
-  keywords: ['train tracking', 'RailGaadi', 'live train status', 'Indian Railways', 'train map', 'IRCTC train'],
-  authors: [{ name: 'RailGaadi' }],
+    'यात्रीगण: Experience real-time Indian Railways tracking with interactive vector maps, delay analytics, weather intelligence, and terrain insights.',
+  keywords: ['यात्रीगण', 'Yatrigan', 'train tracking', 'live train status', 'Indian Railways', 'train map', 'IRCTC train'],
+  authors: [{ name: 'यात्रीगण (Yatrigan)' }],
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'RailGaadi',
+    title: 'यात्रीगण',
   },
   openGraph: {
-    title: 'RailGaadi — Live Indian Train Tracker',
+    title: 'यात्रीगण (Yatrigan) — Live Indian Train Tracker',
     description: 'Real-time train tracking with interactive maps and delay analytics.',
     type: 'website',
-    locale: 'en_IN',
+    locale: 'hi_IN',
   },
 };
 

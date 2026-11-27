@@ -8,7 +8,7 @@ import { useJourneyStore } from '@/store/journey';
 import { cn } from '@/utils/cn';
 
 // MapTiler key — NEXT_PUBLIC_ prefix means it is exposed to the browser safely
-const MAPTILER_KEY = process.env.NEXT_PUBLIC_MAPTILER_API_KEY || '';
+const MAPTILER_KEY = process.env.NEXT_PUBLIC_MAPTILER_API_KEY || 'iAy2O70aP8MeT7KAnpTj';
 
 interface MapViewProps {
   journey: LiveJourney;

@@ -1,7 +1,7 @@
 {
-  "name": "RailGaadi – Live Train Tracker",
-  "short_name": "RailGaadi",
-  "description": "Real-time Indian Railways tracking with interactive maps, delay analytics, and weather intelligence.",
+  "name": "यात्रीगण (Yatrigan) – Live Train Tracker",
+  "short_name": "यात्रीगण",
+  "description": "यात्रीगण: Real-time Indian Railways tracking with interactive maps, delay analytics, and weather intelligence.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

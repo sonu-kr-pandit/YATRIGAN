@@ -67,7 +67,7 @@ export default function TrainJourneyPage({ params }: { params: { id: string } })
     const shareUrl = window.location.href;
     if (typeof navigator.share === 'function') {
       navigator
-        .share({ title: `RailGaadi – ${journey?.name || `Train #${trainId}`}`, url: shareUrl })
+        .share({ title: `यात्रीगण – ${journey?.name || `Train #${trainId}`}`, url: shareUrl })
         .catch(() => {
           navigator.clipboard.writeText(shareUrl);
           setCopied(true);
@@ -232,10 +232,10 @@ export default function TrainJourneyPage({ params }: { params: { id: string } })
       </div>
 
       {/* ─── Main Content ─── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Active feature panel */}
         <div className="lg:col-span-7 xl:col-span-8 space-y-6">
-          {activeTab === 'map' && <MapView journey={journey} className="h-[480px] w-full" />}
+          {activeTab === 'map' && <MapView journey={journey} className="h-[540px] w-full" />}
           {activeTab === 'weather' && <WeatherPanel journey={journey} />}
           {activeTab === 'analytics' && (
             <>
@@ -250,6 +250,7 @@ export default function TrainJourneyPage({ params }: { params: { id: string } })
           <Timeline
             stations={journey.stations}
             currentStationCode={journey.currentStation?.code}
+            className="h-[540px]"
           />
         </div>
       </div>
